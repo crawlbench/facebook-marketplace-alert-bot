@@ -1,0 +1,23 @@
+# Your key: https://crawlbench.com/marketplace-api/signup (100 free credits, no card)
+api_key = ""
+
+# Each check costs 1 credit for each search.
+check_every_minutes = 60
+
+# Fill in one channel or more. With none, new listings show in the terminal.
+[telegram]
+bot_token = ""
+chat_id = ""
+
+[discord]
+webhook_url = ""
+
+[slack]
+webhook_url = ""
+
+# One block for each search. A listing must have all your words.
+[[searches]]
+place = "Austin, Texas"
+words = "herman miller aeron"
+radius_km = 60
+price_max = 600

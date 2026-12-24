@@ -1,0 +1,20 @@
+# One real call a week, so we hear of a changed answer before you do. It costs 1 credit.
+# It never runs for a pull request, so nobody outside can reach the key.
+name: Weekly live check
+on:
+  schedule:
+    - cron: "17 7 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python tests/live.py
+        env:
+          CB_KEY: ${{ secrets.CB_KEY }}

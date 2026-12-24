@@ -1,0 +1,9 @@
+services:
+  bot:
+    image: python:3.13-alpine
+    working_dir: /bot
+    volumes:
+      - .:/bot
+    command: python bot.py
+    init: true
+    restart: unless-stopped
