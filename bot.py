@@ -9,12 +9,16 @@ import re
 import sqlite3
 import sys
 import time
-import tomllib
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+try:
+    import tomllib
+except ModuleNotFoundError:
+    sys.exit("The bot needs Python 3.11 or later. Get it at https://www.python.org/downloads or run: docker compose up")
 
 HERE = Path(__file__).parent
 SEARCH_URL = "https://api.crawlbench.com/v1/marketplace/search"

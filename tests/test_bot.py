@@ -1,5 +1,6 @@
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -324,6 +325,14 @@ class SettingsTest(unittest.TestCase):
         }.items():
             with self.subTest(words):
                 self.assertIn(words, self.refused(f'api_key = "x"\n{text}'))
+
+
+class OldPythonTest(unittest.TestCase):
+    def test_says_which_python_it_needs(self):
+        old = "import sys; sys.modules['tomllib'] = None; import bot"
+        run = subprocess.run([sys.executable, "-c", old], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(run.returncode, 1)
+        self.assertTrue(run.stderr.startswith("The bot needs Python 3.11 or later."), run.stderr)
 
 
 if __name__ == "__main__":
